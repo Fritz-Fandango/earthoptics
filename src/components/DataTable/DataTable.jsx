@@ -4,9 +4,13 @@ import TableBody from "@material-ui/core/TableBody";
 import TableCell from "@material-ui/core/TableCell";
 import TableHead from "@material-ui/core/TableHead";
 import TableRow from "@material-ui/core/TableRow";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import uniqid from "uniqid";
+import mockGeo from "../../data/mockGeo.json";
 import Title from "../Title/Title";
+
+// Mock data until there is an API to serve the points
+const coordinates = mockGeo.coordinates.slice(0, 15);
 
 function preventDefault(event) {
   event.preventDefault();
@@ -16,19 +20,6 @@ function DataTable() {
   // Data layer didn't include unique identifiers
   // Use uniqid package imported at top
   const markerUniqId = uniqid;
-
-  const token = "";
-
-  const [coordinates, setCoordinates] = useState([]);
-
-  useEffect(() => {
-    // Only authorized users get data from backend
-    fetch("/api/geo-coordinates", {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((res) => res.json())
-      .then((data) => setCoordinates(data.splice(0, 15)));
-  }, [token]);
 
   return (
     <React.Fragment>

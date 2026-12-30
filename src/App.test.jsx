@@ -10,42 +10,24 @@ vi.mock("react-map-gl", () => ({
   NavigationControl: () => <div />,
 }));
 
-beforeEach(() => {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async () => ({ json: async () => [...mockGeo.coordinates] }))
-  );
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
-
-// Waits for the table data so no state update lands after a test ends
-const renderApp = async () => {
-  const view = render(<App />);
-  await screen.findAllByText(/^\(42\./);
-  return view;
-};
-
 describe("App Component", () => {
-  test("renders without crashing", async () => {
-    await renderApp();
+  test("renders without crashing", () => {
+    render(<App />);
   });
 
-  test("renders dashboard title in header", async () => {
-    await renderApp();
+  test("renders dashboard title in header", () => {
+    render(<App />);
     const dashboardTitle = screen.getByText(/EarthOptics Dashboard/i);
     expect(dashboardTitle).toBeInTheDocument();
   });
 
-  test("applies theme provider", async () => {
-    const { container } = await renderApp();
+  test("applies theme provider", () => {
+    const { container } = render(<App />);
     expect(container.firstChild).toBeInTheDocument();
   });
 
-  test("renders main Dashboard component", async () => {
-    await renderApp();
+  test("renders main Dashboard component", () => {
+    render(<App />);
     // Dashboard contains specific components
     const markers = screen.getAllByLabelText(/data point/i);
     expect(markers).toHaveLength(mockGeo.coordinates.length);
