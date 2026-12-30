@@ -30,7 +30,7 @@ const Header = (props) => {
                     EarthOptics Dashboard
                 </Typography>
                 <IconButton color="inherit">
-                    <Badge badgeContent={4} color="secondary">
+                    <Badge badgeContent={4} color="secondary" overlap="rectangular">
                         <NotificationsIcon />
                     </Badge>
                 </IconButton>

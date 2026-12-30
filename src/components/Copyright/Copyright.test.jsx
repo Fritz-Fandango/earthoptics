@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import Copyright from './Copyright';
-import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
+import { createTheme, ThemeProvider } from '@material-ui/core/styles';
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 describe('Copyright Component', () => {
   const renderCopyright = () => {

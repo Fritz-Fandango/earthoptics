@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import DataKPI from './DataKPI';
-import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
+import { createTheme, ThemeProvider } from '@material-ui/core/styles';
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 describe('DataKPI (Deposits) Component', () => {
   const renderDataKPI = () => {

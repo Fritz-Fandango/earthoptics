@@ -1,8 +1,8 @@
-import { createMuiTheme, ThemeProvider } from "@material-ui/core/styles";
+import { createTheme, ThemeProvider } from "@material-ui/core/styles";
 import { render, screen } from "@testing-library/react";
 import ErrorBoundary from "./ErrorBoundary";
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 // Component that throws an error
 const ThrowError = () => {

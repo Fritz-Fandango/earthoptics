@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import Chart from './Chart';
-import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
+import { createTheme, ThemeProvider } from '@material-ui/core/styles';
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 describe('Chart Component', () => {
   // jsdom does no layout, and recharts draws nothing in a zero-sized container

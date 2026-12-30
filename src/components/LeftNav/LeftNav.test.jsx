@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import LeftNav from "./LeftNav";
-import { createMuiTheme, ThemeProvider } from "@material-ui/core/styles";
+import { createTheme, ThemeProvider } from "@material-ui/core/styles";
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 const mockClasses = {
   drawerPaper: "drawerPaper",

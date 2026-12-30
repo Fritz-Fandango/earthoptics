@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import DataTable from './DataTable';
 import mockGeo from '../../data/mockGeo.json';
-import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
+import { createTheme, ThemeProvider } from '@material-ui/core/styles';
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 describe('DataTable Component', () => {
   const renderDataTable = () => {
