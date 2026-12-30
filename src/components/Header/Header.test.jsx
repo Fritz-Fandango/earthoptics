@@ -15,7 +15,7 @@ const mockClasses = {
 };
 
 describe('Header Component', () => {
-  const mockHandleDrawerOpen = jest.fn();
+  const mockHandleDrawerOpen = vi.fn();
 
   const renderHeader = (props = {}) => {
     const defaultProps = {

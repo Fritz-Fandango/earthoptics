@@ -5,16 +5,16 @@
 ## Quick Start
 
 ### Run all tests (non-interactive)
-npm test -- --watchAll=false
+npm test -- --run
 
 ### Run tests in watch mode (for development)
 npm test
 
 ### Run specific test file
-npm test -- --testPathPattern="App.test" --watchAll=false
+npm test -- --run App.test
 
 ### Run with coverage report
-npm test -- --coverage --watchAll=false --collectCoverageFrom='src/**/*.{js,jsx}'
+npm test -- --run --coverage
 
 ---
 
@@ -23,47 +23,47 @@ npm test -- --coverage --watchAll=false --collectCoverageFrom='src/**/*.{js,jsx}
 ### Component-Level Tests (Individual Components)
 
 # Title Component Tests
-npm test -- --testPathPattern="Title.test" --watchAll=false
+npm test -- --run Title.test
 
 # Header Component Tests  
-npm test -- --testPathPattern="Header.test" --watchAll=false
+npm test -- --run Header.test
 
 # Chart Component Tests
-npm test -- --testPathPattern="Chart.test" --watchAll=false
+npm test -- --run Chart.test
 
 # DataKPI Component Tests
-npm test -- --testPathPattern="DataKPI.test" --watchAll=false
+npm test -- --run DataKPI.test
 
 # DataTable Component Tests
-npm test -- --testPathPattern="DataTable.test" --watchAll=false
+npm test -- --run DataTable.test
 
 # Map Component Tests (with react-map-gl mocking)
-npm test -- --testPathPattern="Map.test" --watchAll=false
+npm test -- --run Map.test
 
 # LeftNav Component Tests
-npm test -- --testPathPattern="LeftNav.test" --watchAll=false
+npm test -- --run LeftNav.test
 
 # FooterDashboard Component Tests
-npm test -- --testPathPattern="FooterDashboard.test" --watchAll=false
+npm test -- --run FooterDashboard.test
 
 # Copyright Component Tests
-npm test -- --testPathPattern="Copyright.test" --watchAll=false
+npm test -- --run Copyright.test
 
 # NavigationList Component Tests
-npm test -- --testPathPattern="NavigationList.test" --watchAll=false
+npm test -- --run NavigationList.test
 
 # ReportsList Component Tests
-npm test -- --testPathPattern="ReportsList.test" --watchAll=false
+npm test -- --run ReportsList.test
 
 ---
 
 ### Integration Tests
 
 # App Component Tests
-npm test -- --testPathPattern="App.test" --watchAll=false
+npm test -- --run App.test
 
 # Dashboard Component Tests (all sub-components)
-npm test -- --testPathPattern="Dashboard.test" --watchAll=false
+npm test -- --run Dashboard.test
 
 ---
 
@@ -78,14 +78,14 @@ export REACT_APP_SATELLITE_DATA_TOKEN="test-token"
 
 All tests should pass with output similar to:
 ```
-PASS  src/App.test.js (X.XXXs)
+PASS  src/App.test.jsx (X.XXXs)
   App Component
     ✓ renders without crashing
     ✓ renders dashboard title in header
     ✓ applies theme provider
     ✓ renders main Dashboard component
 
-PASS  src/components/Title/Title.test.js (X.XXXs)
+PASS  src/components/Title/Title.test.jsx (X.XXXs)
   Title Component
     ✓ renders children text correctly
     ✓ renders as h2 with h6 variant
@@ -104,13 +104,13 @@ Time:        XX.XXXs
 ## Debugging Tests
 
 ### Run single test
-npm test -- --testNamePattern="renders without crashing" --watchAll=false
+npm test -- --run -t "renders without crashing"
 
 ### Run with verbose output
-npm test -- --verbose --watchAll=false
+npm test -- --run --reporter=verbose
 
 ### Run with specific environment
-npm test -- --env=jsdom --watchAll=false
+npm test -- --run
 
 ---
 
@@ -118,7 +118,7 @@ npm test -- --env=jsdom --watchAll=false
 
 Generate and view coverage report:
 ```bash
-npm test -- --coverage --watchAll=false
+npm test -- --run --coverage
 # Opens coverage report in ./coverage/index.html
 ```
 
@@ -144,28 +144,28 @@ Coverage areas include:
 
 ## Troubleshooting
 
-### Issue: Tests fail with Babel errors
+### Issue: Tests fail with transform errors
 Solution: 
 ```bash
 rm -rf node_modules package-lock.json
 npm install
-npm test -- --watchAll=false
+npm test -- --run
 ```
 
-### Issue: react-scripts not found
+### Issue: vitest not found
 Solution:
 ```bash
 npm install
-npm test -- --watchAll=false
+npm test -- --run
 ```
 
 ### Issue: Module not found errors
 Solution:
 ```bash
 npm install
-# Clear Jest cache
-npm test -- --clearCache
-npm test -- --watchAll=false
+# Clear Vitest cache
+npx vitest --clearCache
+npm test -- --run
 ```
 
 ---
@@ -174,7 +174,7 @@ npm test -- --watchAll=false
 
 For CI/CD pipelines (GitHub Actions, Jenkins, etc.):
 ```bash
-npm test -- --watchAll=false --coverage --verbose
+npm test -- --run --coverage --reporter=verbose
 ```
 
 This will:

@@ -11,7 +11,7 @@ const mockClasses = {
 };
 
 describe("LeftNav Component", () => {
-  const mockHandleDrawerClose = jest.fn();
+  const mockHandleDrawerClose = vi.fn();
 
   const renderLeftNav = (props = {}) => {
     const defaultProps = {

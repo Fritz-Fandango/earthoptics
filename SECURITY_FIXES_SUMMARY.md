@@ -13,7 +13,7 @@ All critical OWASP Top 10 vulnerabilities identified in the initial audit have b
 **Files:**
 
 - `src/components/ErrorBoundary/ErrorBoundary.jsx`
-- `src/components/ErrorBoundary/ErrorBoundary.test.js`
+- `src/components/ErrorBoundary/ErrorBoundary.test.jsx`
 
 **Prevents:** Information disclosure, stack trace exposure
 **Impact:** High - Prevents sensitive error information from reaching users
@@ -29,7 +29,7 @@ All critical OWASP Top 10 vulnerabilities identified in the initial audit have b
 
 ### 2. Content Security Policy Headers ✅
 
-**File:** `public/index.html`
+**File:** `index.html`
 
 **Prevents:** XSS attacks, clickjacking, MIME type sniffing
 **Impact:** Critical - Multi-layer XSS protection
@@ -74,7 +74,7 @@ All critical OWASP Top 10 vulnerabilities identified in the initial audit have b
 
 - `src/config/environment.js`
 - `.env.example`
-- Updated: `src/index.js`
+- Updated: `src/index.jsx`
 
 **Prevents:** Missing configuration, exposed secrets
 **Impact:** High - Ensures required configuration at startup
@@ -110,7 +110,7 @@ All critical OWASP Top 10 vulnerabilities identified in the initial audit have b
 
 ### 6. Error Boundary Integration ✅
 
-**File:** Updated `src/App.js`
+**File:** Updated `src/App.jsx`
 
 **Prevents:** Application crashes from exposing errors
 **Impact:** High - Global error handling
@@ -145,7 +145,7 @@ All critical OWASP Top 10 vulnerabilities identified in the initial audit have b
 ### Test Files
 
 ```
-src/components/ErrorBoundary/ErrorBoundary.test.js (8 tests)
+src/components/ErrorBoundary/ErrorBoundary.test.jsx (8 tests)
 src/utils/validation.test.js (20+ tests)
 ```
 
@@ -153,13 +153,13 @@ src/utils/validation.test.js (20+ tests)
 
 ```bash
 # All security tests
-npm test -- --testPathPattern="ErrorBoundary|validation" --watchAll=false
+npm test -- --run ErrorBoundary validation
 
 # ErrorBoundary tests only
-npm test -- --testPathPattern="ErrorBoundary.test" --watchAll=false
+npm test -- --run ErrorBoundary.test
 
 # Validation tests only
-npm test -- --testPathPattern="validation.test" --watchAll=false
+npm test -- --run validation.test
 ```
 
 ---
@@ -169,7 +169,7 @@ npm test -- --testPathPattern="validation.test" --watchAll=false
 ### New Files
 
 - ✅ `src/components/ErrorBoundary/ErrorBoundary.jsx` - Error boundary component
-- ✅ `src/components/ErrorBoundary/ErrorBoundary.test.js` - Error boundary tests
+- ✅ `src/components/ErrorBoundary/ErrorBoundary.test.jsx` - Error boundary tests
 - ✅ `src/config/environment.js` - Environment validation
 - ✅ `src/utils/validation.js` - Validation utilities
 - ✅ `src/utils/validation.test.js` - Validation tests
@@ -178,9 +178,9 @@ npm test -- --testPathPattern="validation.test" --watchAll=false
 
 ### Modified Files
 
-- ✅ `src/App.js` - Added ErrorBoundary wrapper
-- ✅ `src/index.js` - Added env validation initialization
-- ✅ `public/index.html` - Added CSP headers
+- ✅ `src/App.jsx` - Added ErrorBoundary wrapper
+- ✅ `src/index.jsx` - Added env validation initialization
+- ✅ `index.html` - Added CSP headers
 - ✅ `src/components/Map/Map.jsx` - Updated ID generation and validation
 
 ---
@@ -206,7 +206,7 @@ Before deploying to production:
 - [ ] Verify CSP headers are present: `curl -I https://your-domain`
 - [ ] Test error handling doesn't expose stack traces
 - [ ] Verify HTTPS is enforced
-- [ ] Run security tests: `npm test -- --testPathPattern="ErrorBoundary|validation"`
+- [ ] Run security tests: `npm test -- --run ErrorBoundary validation`
 - [ ] Review `SECURITY_IMPLEMENTATION.md` with team
 - [ ] Monitor error boundary logs in production
 

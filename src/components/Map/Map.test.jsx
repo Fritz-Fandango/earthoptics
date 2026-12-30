@@ -12,8 +12,7 @@ const mockClasses = {
 };
 
 // Mock react-map-gl to avoid token validation
-jest.mock('react-map-gl', () => ({
-  __esModule: true,
+vi.mock('react-map-gl', () => ({
   default: ({ children }) => <div data-testid="map-container">{children}</div>,
   Marker: ({ children }) => <div data-testid="marker">{children}</div>,
   Popup: ({ children }) => <div data-testid="popup">{children}</div>,
@@ -75,12 +74,12 @@ describe('Map Component', () => {
 
   test('component renders without crashing with environment token', () => {
     // Mock the env variable
-    const originalEnv = process.env.REACT_APP_SATELLITE_DATA_TOKEN;
-    process.env.REACT_APP_SATELLITE_DATA_TOKEN = 'test-token';
+    const originalEnv = import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN;
+    import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN = 'test-token';
 
     const { getByTestId } = renderMap();
     expect(getByTestId('map-container')).toBeInTheDocument();
 
-    process.env.REACT_APP_SATELLITE_DATA_TOKEN = originalEnv;
+    import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN = originalEnv;
   });
 });

@@ -2,6 +2,7 @@ import IconButton from "@material-ui/core/IconButton";
 import RoomTwoToneIcon from "@material-ui/icons/RoomTwoTone";
 import { useEffect, useState } from "react";
 import ReactMapGL, { Marker, NavigationControl, Popup } from "react-map-gl";
+import uniqid from "uniqid";
 import { v4 as uuidv4 } from "uuid";
 import * as multipoint from "../../data/mockGeo.json";
 import { validateCoordinatePair } from "../../utils/validation";
@@ -29,7 +30,7 @@ const Map = (props) => {
   const [selectedPoint, setSelectedPoint] = useState(null);
 
   // Data layer didn't include unique identifiers
-  let markerUniqId = require("uniqid");
+  let markerUniqId = uniqid;
 
   useEffect(() => {
     const keyboardListener = (evt) => {
@@ -58,7 +59,7 @@ const Map = (props) => {
   return (
     <ReactMapGL
       // Note: Be sure to add your local env var for the token.
-      mapboxApiAccessToken={process.env.REACT_APP_SATELLITE_DATA_TOKEN}
+      mapboxApiAccessToken={import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN}
       {...viewport}
       {...styleSettings}
       mapStyle="mapbox://styles/mapbox/satellite-v9" // Satellite

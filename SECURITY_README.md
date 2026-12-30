@@ -37,7 +37,7 @@ Successfully implemented comprehensive security improvements to address all crit
 
 ```
 src/components/ErrorBoundary/ErrorBoundary.jsx
-src/components/ErrorBoundary/ErrorBoundary.test.js
+src/components/ErrorBoundary/ErrorBoundary.test.jsx
 ```
 
 - Catches unhandled React errors
@@ -86,7 +86,7 @@ SECURITY_QUICK_REFERENCE.md         - Quick usage guide
 
 ### 🔧 Modified Files (4)
 
-#### 1. `public/index.html`
+#### 1. `index.html`
 
 **Added:**
 
@@ -96,14 +96,14 @@ SECURITY_QUICK_REFERENCE.md         - Quick usage guide
 - X-XSS-Protection
 - Referrer-Policy
 
-#### 2. `src/App.js`
+#### 2. `src/App.jsx`
 
 **Changed:**
 
 - Wrapped with ErrorBoundary component
 - Global error handling for all child components
 
-#### 3. `src/index.js`
+#### 3. `src/index.jsx`
 
 **Added:**
 
@@ -125,7 +125,7 @@ SECURITY_QUICK_REFERENCE.md         - Quick usage guide
 ### Test Files Created
 
 ```
-src/components/ErrorBoundary/ErrorBoundary.test.js (8 tests)
+src/components/ErrorBoundary/ErrorBoundary.test.jsx (8 tests)
 src/utils/validation.test.js (20+ tests)
 ```
 
@@ -139,10 +139,10 @@ src/utils/validation.test.js (20+ tests)
 
 ```bash
 # All security tests
-npm test -- --testPathPattern="ErrorBoundary|validation" --watchAll=false
+npm test -- --run ErrorBoundary validation
 
 # Coverage report
-npm test -- --coverage --testPathPattern="ErrorBoundary|validation" --watchAll=false
+npm test -- --run ErrorBoundary validation --coverage
 ```
 
 ---
@@ -167,7 +167,7 @@ npm test -- --coverage --testPathPattern="ErrorBoundary|validation" --watchAll=f
 ### 2. Content Security Policy
 
 ```html
-<!-- In public/index.html -->
+<!-- In index.html -->
 <meta
   http-equiv="Content-Security-Policy"
   content="
@@ -270,7 +270,7 @@ echo $REACT_APP_SATELLITE_DATA_TOKEN
 # Output should show your token
 
 # 2. Run security tests
-npm test -- --testPathPattern="ErrorBoundary|validation" --watchAll=false
+npm test -- --run ErrorBoundary validation
 # All tests should pass
 
 # 3. Build for production
@@ -301,9 +301,9 @@ REACT_APP_LOG_LEVEL=warn
 
 ```javascript
 // Automatically configured by:
-// 1. src/index.js - validates env vars
+// 1. src/index.jsx - validates env vars
 // 2. src/config/environment.js - provides safe config
-// 3. public/index.html - applies security headers
+// 3. index.html - applies security headers
 ```
 
 ---
@@ -395,11 +395,11 @@ function MyComponent() {
 ### 1. App Initialization
 
 ```
-public/index.html
+index.html
   ↓
-src/index.js (validates env)
+src/index.jsx (validates env)
   ↓
-src/App.js (wraps with ErrorBoundary)
+src/App.jsx (wraps with ErrorBoundary)
   ↓
 Dashboard and components
 ```
@@ -421,7 +421,7 @@ Error Boundary catches any errors
 ```
 Browser requests page
   ↓
-Server serves public/index.html
+Server serves index.html
   ↓
 CSP headers applied
   ↓
@@ -461,7 +461,7 @@ Browser enforces security policy
 
 ```bash
 # Weekly
-npm test -- --testPathPattern="ErrorBoundary|validation" --watchAll=false
+npm test -- --run ErrorBoundary validation
 
 # Monthly
 npm audit

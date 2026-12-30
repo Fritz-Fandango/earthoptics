@@ -33,13 +33,13 @@ function App() {
 }
 ```
 
-**Tests:** `src/components/ErrorBoundary/ErrorBoundary.test.js`
+**Tests:** `src/components/ErrorBoundary/ErrorBoundary.test.jsx`
 
 ---
 
 ### 2. Content Security Policy Headers (A05:2021 - Broken Access Control)
 
-**File:** `public/index.html`
+**File:** `index.html`
 
 **Implemented Headers:**
 
@@ -133,7 +133,7 @@ const config = getConfig();
 console.log(config.mapboxToken);
 ```
 
-**Integration:** Already integrated in `src/index.js`
+**Integration:** Already integrated in `src/index.jsx`
 
 ---
 
@@ -200,7 +200,7 @@ REACT_APP_ENV=development
 | Exposed API tokens      | ✅ Fixed | Environment validation        | `src/config/environment.js`                      |
 | Unprotected coordinates | ✅ Fixed | Access control via validation | `src/components/Map/Map.jsx`                     |
 | No error handling       | ✅ Fixed | Error boundary                | `src/components/ErrorBoundary/ErrorBoundary.jsx` |
-| Missing CSP headers     | ✅ Fixed | Security headers              | `public/index.html`                              |
+| Missing CSP headers     | ✅ Fixed | Security headers              | `index.html`                              |
 | Data validation         | ✅ Fixed | Validation utilities          | `src/utils/validation.js`                        |
 | Predictable IDs         | ✅ Fixed | UUID library                  | `src/components/Map/Map.jsx`                     |
 | Missing env validation  | ✅ Fixed | Env config                    | `src/config/environment.js`                      |
@@ -213,19 +213,19 @@ REACT_APP_ENV=development
 ### Run Validation Tests
 
 ```bash
-npm test -- --testPathPattern="validation.test" --watchAll=false
+npm test -- --run validation.test
 ```
 
 ### Run ErrorBoundary Tests
 
 ```bash
-npm test -- --testPathPattern="ErrorBoundary.test" --watchAll=false
+npm test -- --run ErrorBoundary.test
 ```
 
 ### Test Environment Validation
 
 ```bash
-npm test -- --testPathPattern="environment" --watchAll=false
+npm test -- --run environment
 ```
 
 ---

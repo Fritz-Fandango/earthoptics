@@ -3,7 +3,7 @@
  * Validates that all required environment variables are set
  */
 
-import { validateEnvironmentVariables } from "./validation";
+import { validateEnvironmentVariables } from "../utils/validation";
 
 // Required environment variables
 const REQUIRED_ENV_VARS = ["REACT_APP_SATELLITE_DATA_TOKEN"];
@@ -43,7 +43,7 @@ export const initializeEnvironment = () => {
  */
 export const getConfig = () => {
   return {
-    mapboxToken: process.env.REACT_APP_SATELLITE_DATA_TOKEN || "",
+    mapboxToken: import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN || "",
     isDevelopment: process.env.NODE_ENV === "development",
     isProduction: process.env.NODE_ENV === "production",
   };

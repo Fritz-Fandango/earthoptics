@@ -8,36 +8,36 @@ This document describes the comprehensive unit test suite created for the EarthO
 
 ```
 src/
-├── App.test.js
-├── Dashboard.test.js
+├── App.test.jsx
+├── Dashboard.test.jsx
 ├── components/
 │   ├── Chart/
-│   │   └── Chart.test.js
+│   │   └── Chart.test.jsx
 │   ├── Copyright/
-│   │   └── Copyright.test.js
+│   │   └── Copyright.test.jsx
 │   ├── DataKPI/
-│   │   └── DataKPI.test.js
+│   │   └── DataKPI.test.jsx
 │   ├── DataTable/
-│   │   └── DataTable.test.js
+│   │   └── DataTable.test.jsx
 │   ├── FooterDashboard/
-│   │   └── FooterDashboard.test.js
+│   │   └── FooterDashboard.test.jsx
 │   ├── Header/
-│   │   └── Header.test.js
+│   │   └── Header.test.jsx
 │   ├── LeftNav/
-│   │   └── LeftNav.test.js
+│   │   └── LeftNav.test.jsx
 │   ├── Map/
-│   │   └── Map.test.js
+│   │   └── Map.test.jsx
 │   ├── NavigationList/
-│   │   └── NavigationList.test.js
+│   │   └── NavigationList.test.jsx
 │   ├── ReportsList/
-│   │   └── ReportsList.test.js
+│   │   └── ReportsList.test.jsx
 │   └── Title/
-│       └── Title.test.js
+│       └── Title.test.jsx
 ```
 
 ## 🧪 Test Suite Details
 
-### 1. **App.test.js** (4 tests)
+### 1. **App.test.jsx** (4 tests)
 Tests the root App component and theme integration.
 
 **Tests:**
@@ -53,7 +53,7 @@ Tests the root App component and theme integration.
 
 ---
 
-### 2. **Dashboard.test.js** (10 tests)
+### 2. **Dashboard.test.jsx** (10 tests)
 Tests the main Dashboard component and its sub-components.
 
 **Tests:**
@@ -76,7 +76,7 @@ Tests the main Dashboard component and its sub-components.
 
 ---
 
-### 3. **Title.test.js** (6 tests)
+### 3. **Title.test.jsx** (6 tests)
 Tests the reusable Title component used throughout the dashboard.
 
 **Tests:**
@@ -94,7 +94,7 @@ Tests the reusable Title component used throughout the dashboard.
 
 ---
 
-### 4. **Header.test.js** (7 tests)
+### 4. **Header.test.jsx** (7 tests)
 Tests the dashboard header with menu and notifications.
 
 **Tests:**
@@ -114,7 +114,7 @@ Tests the dashboard header with menu and notifications.
 
 ---
 
-### 5. **Chart.test.js** (5 tests)
+### 5. **Chart.test.jsx** (5 tests)
 Tests the recharts Line Chart component.
 
 **Tests:**
@@ -132,7 +132,7 @@ Tests the recharts Line Chart component.
 
 ---
 
-### 6. **DataKPI.test.js** (7 tests)
+### 6. **DataKPI.test.jsx** (7 tests)
 Tests the KPI (Key Performance Indicator) component showing deposit expenditures.
 
 **Tests:**
@@ -152,7 +152,7 @@ Tests the KPI (Key Performance Indicator) component showing deposit expenditures
 
 ---
 
-### 7. **DataTable.test.js** (9 tests)
+### 7. **DataTable.test.jsx** (9 tests)
 Tests the data table displaying GEO JSON coordinates.
 
 **Tests:**
@@ -175,7 +175,7 @@ Tests the data table displaying GEO JSON coordinates.
 
 ---
 
-### 8. **Map.test.js** (7 tests)
+### 8. **Map.test.jsx** (7 tests)
 Tests the interactive map component (with mocked react-map-gl library).
 
 **Tests:**
@@ -200,7 +200,7 @@ Tests the interactive map component (with mocked react-map-gl library).
 
 ---
 
-### 9. **LeftNav.test.js** (7 tests)
+### 9. **LeftNav.test.jsx** (7 tests)
 Tests the left navigation drawer component.
 
 **Tests:**
@@ -220,7 +220,7 @@ Tests the left navigation drawer component.
 
 ---
 
-### 10. **Header.test.js** (7 tests)
+### 10. **Header.test.jsx** (7 tests)
 Tests the header component with navigation and notifications.
 
 **Tests:**
@@ -239,7 +239,7 @@ Tests the header component with navigation and notifications.
 
 ---
 
-### 11. **FooterDashboard.test.js** (3 tests)
+### 11. **FooterDashboard.test.jsx** (3 tests)
 Tests the dashboard footer component.
 
 **Tests:**
@@ -254,7 +254,7 @@ Tests the dashboard footer component.
 
 ---
 
-### 12. **Copyright.test.js** (6 tests)
+### 12. **Copyright.test.jsx** (6 tests)
 Tests the copyright notice component.
 
 **Tests:**
@@ -274,7 +274,7 @@ Tests the copyright notice component.
 
 ---
 
-### 13. **NavigationList.test.js** (7 tests)
+### 13. **NavigationList.test.jsx** (7 tests)
 Tests the navigation menu items component.
 
 **Tests:**
@@ -295,7 +295,7 @@ Tests the navigation menu items component.
 
 ---
 
-### 14. **ReportsList.test.js** (9 tests)
+### 14. **ReportsList.test.jsx** (9 tests)
 Tests the saved reports navigation component.
 
 **Tests:**
@@ -321,7 +321,7 @@ Tests the saved reports navigation component.
 
 | Technology | Version | Purpose |
 |-----------|---------|---------|
-| Jest | Included with react-scripts | Test runner and assertion library |
+| Vitest | Installed as a dev dependency | Test runner and assertion library |
 | React Testing Library | Latest | React component testing utilities |
 | @testing-library/jest-dom | Latest | Custom DOM matchers |
 | Material-UI | 4.x | Component testing with theme provider |
@@ -333,17 +333,17 @@ Tests the saved reports navigation component.
 
 ### All Tests
 ```bash
-npm test -- --watchAll=false
+npm test -- --run
 ```
 
 ### Specific Test File
 ```bash
-npm test -- --testPathPattern="Title.test" --watchAll=false
+npm test -- --run Title.test
 ```
 
 ### With Coverage
 ```bash
-npm test -- --coverage --watchAll=false
+npm test -- --run --coverage
 ```
 
 ### Watch Mode (Development)
@@ -427,17 +427,17 @@ npm test
 
 ### For GitHub Actions
 ```bash
-npm test -- --watchAll=false --coverage --verbose
+npm test -- --run --coverage --reporter=verbose
 ```
 
 ### For Jenkins
 ```bash
-npm test -- --watchAll=false --json --outputFile=test-results.json
+npm test -- --run --reporter=json --outputFile=test-results.json
 ```
 
 ### For GitLab CI
 ```bash
-npm test -- --watchAll=false --coverage
+npm test -- --run --coverage
 ```
 
 ---
@@ -467,22 +467,22 @@ npm test -- --watchAll=false --coverage
 
 ### View Test Output
 ```bash
-npm test -- --verbose --watchAll=false
+npm test -- --run --reporter=verbose
 ```
 
 ### Run Single Test
 ```bash
-npm test -- --testNamePattern="renders without crashing" --watchAll=false
+npm test -- --run -t "renders without crashing"
 ```
 
 ### Watch Specific File
 ```bash
-npm test -- --testPathPattern="Title.test"
+npm test -- --run Title.test
 ```
 
 ### Update Snapshots
 ```bash
-npm test -- -u
+npm test -- --run -u
 ```
 
 ---
@@ -503,7 +503,7 @@ npm test -- -u
 For test-related questions:
 1. Check test file comments
 2. Review React Testing Library documentation
-3. Check Jest configuration in package.json
+3. Check the `test` section of vite.config.mjs
 4. Review setupTests.js for test environment configuration
 
 ---
