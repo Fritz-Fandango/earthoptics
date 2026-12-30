@@ -19,5 +19,6 @@ Variables starting with `REACT_APP_` are embedded in the public JavaScript bundl
 
 - `npm start` runs the app at [http://localhost:3000](http://localhost:3000) with hot reloading.
 - `npm test` runs the tests in watch mode. Use `npm test -- --run` for a single run.
+- `npm run lint` checks the code with ESLint. Add `-- --fix` to fix what it can automatically.
 - `npm run build` builds the app for production into `build/`.
 - `npm run preview` serves the production build locally.

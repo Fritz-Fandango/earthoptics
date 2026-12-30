@@ -4,11 +4,8 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import { useEffect, useState } from "react";
 import ReactMapGL, { Marker, NavigationControl, Popup } from "react-map-gl";
 import uniqid from "uniqid";
-import { v4 as uuidv4 } from "uuid";
 import * as multipoint from "../../data/mockGeo.json";
 import { validateCoordinatePair } from "../../utils/validation";
-
-const id = uuidv4(); // Cryptographically secure
 
 // Note: Be sure to add your local env var for the token.
 const mapboxToken = import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN;

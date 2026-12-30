@@ -1,5 +1,3 @@
-import React from 'react';
-
 // Material UI Components
 import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
