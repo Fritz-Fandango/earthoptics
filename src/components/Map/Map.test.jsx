@@ -1,9 +1,9 @@
 import { fireEvent, render } from '@testing-library/react';
 import Map from './Map';
 import mockGeo from '../../data/mockGeo.json';
-import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
+import { createTheme, ThemeProvider } from '@material-ui/core/styles';
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 const mockClasses = {
   mapPaper: 'mapPaper',

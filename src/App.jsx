@@ -1,5 +1,5 @@
 // Material UI theme functions
-import { createMuiTheme, ThemeProvider } from "@material-ui/core/styles";
+import { createTheme, ThemeProvider } from "@material-ui/core/styles";
 
 // Material UI colors
 import brown from "@material-ui/core/colors/brown";
@@ -11,7 +11,7 @@ import Dashboard from "./Dashboard";
 // Error Boundary component
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 
-const theme = createMuiTheme({
+const theme = createTheme({
   palette: {
     primary: {
       main: green[500],

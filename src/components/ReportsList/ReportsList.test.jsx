@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import ReportsList from './ReportsList';
-import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
+import { createTheme, ThemeProvider } from '@material-ui/core/styles';
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 const mockClasses = {
   root: 'root',

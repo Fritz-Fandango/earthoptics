@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import NavigationList from './NavigationList';
-import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
+import { createTheme, ThemeProvider } from '@material-ui/core/styles';
 
-const theme = createMuiTheme();
+const theme = createTheme();
 
 const mockClasses = {
   root: 'root',

@@ -1,9 +1,9 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import Header from './Header';
-import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
+import { createTheme, ThemeProvider } from '@material-ui/core/styles';
 
 // Mock Material-UI theme
-const theme = createMuiTheme();
+const theme = createTheme();
 
 const mockClasses = {
   appBar: 'appBar',
