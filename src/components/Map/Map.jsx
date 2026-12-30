@@ -10,6 +10,31 @@ import { validateCoordinatePair } from "../../utils/validation";
 
 const id = uuidv4(); // Cryptographically secure
 
+// Note: Be sure to add your local env var for the token.
+const mapboxToken = import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN;
+
+// Ask for sharper images on high-density screens
+const highResolution = window.devicePixelRatio > 1 ? "@2x" : "";
+
+// Satellite imagery from the Static Tiles API. The usual
+// mapbox://styles/mapbox/satellite-v9 style needs the Raster Tiles API, which
+// Mapbox accounts without a payment method cannot use.
+const satelliteStyle = {
+  version: 8,
+  sources: {
+    satellite: {
+      type: "raster",
+      tiles: [
+        `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/512/{z}/{x}/{y}${highResolution}?access_token=${mapboxToken}`,
+      ],
+      tileSize: 512,
+      attribution:
+        '© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.maxar.com/">Maxar</a>',
+    },
+  },
+  layers: [{ id: "satellite", type: "raster", source: "satellite" }],
+};
+
 const Map = (props) => {
   const { classes } = props;
 
@@ -57,14 +82,13 @@ const Map = (props) => {
 
   return (
     <ReactMapGL
-      // Note: Be sure to add your local env var for the token.
-      mapboxApiAccessToken={import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN}
+      mapboxApiAccessToken={mapboxToken}
       {...viewport}
       {...styleSettings}
       // Set after the viewport, which holds the last measured size in pixels
       width="100%"
       height="100%"
-      mapStyle="mapbox://styles/mapbox/satellite-v9" // Satellite
+      mapStyle={satelliteStyle}
       onViewportChange={(viewport) => {
         setViewport(viewport);
       }}
