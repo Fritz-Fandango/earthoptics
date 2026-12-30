@@ -144,21 +144,11 @@ console.log(config.mapboxToken);
 
 **Improvements:**
 
-- Uses `uuid` library for cryptographically secure unique IDs
 - Validates coordinates before displaying
 - Sanitizes coordinate display in popups
 - Prevents XSS through coordinate data
 
-**Before:**
-
 ```javascript
-let markerUniqId = require("uniqid"); // Not cryptographically secure
-```
-
-**After:**
-
-```javascript
-import { v4 as uuidv4 } from "uuid";
 import { validateCoordinatePair } from "../../utils/validation";
 
 const validateCoordinates = (point) => {
@@ -203,7 +193,6 @@ REACT_APP_ENV=development
 | No error handling       | ✅ Fixed | Error boundary                | `src/components/ErrorBoundary/ErrorBoundary.jsx` |
 | Missing CSP headers     | ✅ Fixed | Security headers              | `index.html`                              |
 | Data validation         | ✅ Fixed | Validation utilities          | `src/utils/validation.js`                        |
-| Predictable IDs         | ✅ Fixed | UUID library                  | `src/components/Map/Map.jsx`                     |
 | Missing env validation  | ✅ Fixed | Env config                    | `src/config/environment.js`                      |
 | No .env template        | ✅ Fixed | .env.example                  | `.env.example`                                   |
 
@@ -301,11 +290,11 @@ NODE_ENV=production
 | OWASP Top 10                       | Risk                | Fix                             | Status             |
 | ---------------------------------- | ------------------- | ------------------------------- | ------------------ |
 | A01:2021 - Broken Access Control   | Unprotected data    | Validation + ErrorBoundary      | ✅ Mitigated       |
-| A02:2021 - Cryptographic Failures  | Weak IDs            | UUID library                    | ✅ Fixed           |
+| A02:2021 - Cryptographic Failures  | N/A - No crypto     | `uniqid` is only for list keys  | N/A               |
 | A03:2021 - Injection               | XSS, Data injection | Input validation + sanitization | ✅ Mitigated       |
 | A04:2021 - Insecure Design         | Missing controls    | Security by design              | ✅ Improved        |
 | A05:2021 - Broken Access Control   | Info disclosure     | ErrorBoundary + CSP             | ✅ Mitigated       |
-| A06:2021 - Vulnerable Components   | Outdated packages   | Use uuid v4                     | ✅ Addressed       |
+| A06:2021 - Vulnerable Components   | Outdated packages   | Dependabot + unused removed     | ✅ Addressed       |
 | A07:2021 - Authentication Failures | N/A - Frontend only | N/A                             | ⚠️ Backend concern |
 | A08:2021 - Data Integrity Failures | N/A - Frontend only | N/A                             | ⚠️ Backend concern |
 | A09:2021 - Logging & Monitoring    | Limited logging     | Error boundary logs             | ✅ Improved        |

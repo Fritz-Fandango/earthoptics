@@ -8,7 +8,7 @@
 2. **CSP Headers** - XSS and clickjacking protection
 3. **Data Validation** - Input validation library
 4. **Env Validation** - Ensures required config
-5. **Secure IDs** - UUID replaces weak uniqid
+5. **Dependencies** - Unused packages removed, alerts tracked by Dependabot
 6. **Map Integration** - Validates coordinate data
 7. **App Wrapper** - Global error handling
 
@@ -34,7 +34,7 @@
 ✅ src/App.jsx (added ErrorBoundary)
 ✅ src/index.jsx (added env validation)
 ✅ index.html (added CSP headers)
-✅ src/components/Map/Map.jsx (secure IDs + validation)
+✅ src/components/Map/Map.jsx (coordinate validation)
 ```
 
 ---
@@ -128,7 +128,7 @@ REACT_APP_SATELLITE_DATA_TOKEN=your_mapbox_token_here
 | A01 - Access Control | ❌ Open           | ✅ Validated |
 | A03 - Injection      | ❌ No validation  | ✅ Validated |
 | A05 - Access Control | ❌ Exposed errors | ✅ Caught    |
-| A06 - Components     | ⚠️ Weak IDs       | ✅ UUID      |
+| A06 - Components     | ⚠️ Unused         | ✅ Removed   |
 
 ---
 
@@ -205,7 +205,7 @@ curl -I https://your-site.com | grep -i "content-security"
 ✅ **CSP Headers** - Prevents XSS and clickjacking
 ✅ **Validation** - 8 functions for input validation
 ✅ **Env Config** - Validates required configuration
-✅ **Secure IDs** - Cryptographically secure identifiers
+✅ **Dependencies** - Unused packages removed
 ✅ **Tests** - 28+ security-focused tests
 ✅ **Docs** - Clear security guidelines
 

@@ -96,12 +96,11 @@ All critical OWASP Top 10 vulnerabilities identified in the initial audit have b
 
 **File:** `src/components/Map/Map.jsx`
 
-**Prevents:** ID predictability attacks, coordinate tampering
-**Impact:** Medium - Cryptographically secure IDs
+**Prevents:** Coordinate tampering
+**Impact:** Medium - Validated coordinate data
 
 **Changes:**
 
-- Replaced `uniqid` with `uuid/v4` for secure IDs
 - Integrated coordinate validation
 - Sanitized coordinate display
 - Type-safe coordinate handling
@@ -130,7 +129,7 @@ All critical OWASP Top 10 vulnerabilities identified in the initial audit have b
 | A01 - Broken Access Control | Error Boundary + Validation | 3     | 8     |
 | A03 - Injection             | Data Validation             | 2     | 20+   |
 | A05 - Access Control        | CSP Headers + ErrorBoundary | 2     | 8     |
-| A06 - Vulnerable Components | UUID Library                | 1     | -     |
+| A06 - Vulnerable Components | Dependabot + unused removed | -     | -     |
 
 ---
 
