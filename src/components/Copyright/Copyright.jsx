@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 // Material UI components
 import Link from '@material-ui/core/Link';
 import Typography from '@material-ui/core/Typography';

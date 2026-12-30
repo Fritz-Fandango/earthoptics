@@ -149,7 +149,6 @@ describe("Validation Utilities", () => {
     });
 
     test("returns false for invalid protocols", () => {
-      // eslint-disable-next-line no-script-url
       expect(validateRedirectUrl('javascript:alert("xss")')).toBe(false);
       expect(
         validateRedirectUrl('data:text/html,<script>alert("xss")</script>')

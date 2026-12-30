@@ -113,7 +113,7 @@ export const validateDate = (dateValue) => {
   try {
     const date = new Date(dateValue);
     return date instanceof Date && !isNaN(date.getTime());
-  } catch (e) {
+  } catch {
     console.warn("Invalid date value:", dateValue);
     return false;
   }
@@ -170,7 +170,7 @@ export const validateRedirectUrl = (url, allowedDomains = []) => {
     }
 
     return true;
-  } catch (e) {
+  } catch {
     console.warn("Invalid URL:", url);
     return false;
   }

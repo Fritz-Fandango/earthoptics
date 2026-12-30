@@ -36,7 +36,7 @@ function DataTable() {
         <TableBody>
           {coordinates.map((point, idx) => (
             <TableRow key={markerUniqId("coord-")}>
-              <TableCell>{++idx}</TableCell>
+              <TableCell>{idx + 1}</TableCell>
               <TableCell>{point[0]}</TableCell>
               <TableCell>{point[1]}</TableCell>
               <TableCell align="right">{`(${point[0]}, ${point[1]})`}</TableCell>
