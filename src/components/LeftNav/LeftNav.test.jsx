@@ -28,6 +28,9 @@ describe("LeftNav Component", () => {
     );
   };
 
+  // The close button is icon-only, so it is the one button with no name
+  const getCloseButton = () => screen.getByRole("button", { name: "" });
+
   test("renders drawer component", () => {
     const { container } = renderLeftNav();
     const drawer = container.querySelector('[class*="MuiDrawer"]');
@@ -36,13 +39,13 @@ describe("LeftNav Component", () => {
 
   test("renders close button", () => {
     renderLeftNav();
-    const closeButton = screen.getByRole("button");
+    const closeButton = getCloseButton();
     expect(closeButton).toBeInTheDocument();
   });
 
   test("calls handleDrawerClose when close button is clicked", () => {
     renderLeftNav();
-    const closeButton = screen.getByRole("button");
+    const closeButton = getCloseButton();
     fireEvent.click(closeButton);
     expect(mockHandleDrawerClose).toHaveBeenCalledTimes(1);
   });
@@ -62,14 +65,15 @@ describe("LeftNav Component", () => {
   });
 
   test("drawer applies correct classes when open", () => {
-    renderLeftNav({ open: true });
-    const drawer = screen.getByRole("presentation");
+    const { container } = renderLeftNav({ open: true });
+    const drawer = container.querySelector(".drawerPaper");
     expect(drawer).toBeInTheDocument();
+    expect(drawer).not.toHaveClass("drawerPaperClose");
   });
 
   test("drawer applies correct classes when closed", () => {
-    renderLeftNav({ open: false });
-    const drawer = screen.getByRole("presentation");
-    expect(drawer).toBeInTheDocument();
+    const { container } = renderLeftNav({ open: false });
+    const drawer = container.querySelector(".drawerPaper");
+    expect(drawer).toHaveClass("drawerPaperClose");
   });
 });

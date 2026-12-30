@@ -33,15 +33,15 @@ describe('NavigationList Component', () => {
   });
 
   test('renders list items as buttons', () => {
-    const { container } = renderNavigationList();
-    const buttons = container.querySelectorAll('button[role="menuitem"]');
-    expect(buttons.length).toBe(5);
+    renderNavigationList();
+    expect(screen.getAllByRole('button')).toHaveLength(5);
   });
 
   test('navigation items are clickable', () => {
     renderNavigationList();
-    const dashboardItem = screen.getByText('Dashboard').closest('li');
-    expect(dashboardItem).toBeInTheDocument();
+    const dashboardItem = screen.getByRole('button', { name: 'Dashboard' });
+    expect(dashboardItem).toBeEnabled();
+    expect(dashboardItem).toHaveAttribute('tabindex', '0');
   });
 
   test('renders icons for each navigation item', () => {
@@ -57,8 +57,7 @@ describe('NavigationList Component', () => {
   });
 
   test('renders Material-UI List component', () => {
-    const { container } = renderNavigationList();
-    const list = container.querySelector('[role="list"]');
-    expect(list).toBeInTheDocument();
+    renderNavigationList();
+    expect(screen.getByRole('list')).toBeInTheDocument();
   });
 });

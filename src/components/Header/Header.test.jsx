@@ -53,8 +53,8 @@ describe('Header Component', () => {
 
   test('renders notification icon', () => {
     renderHeader();
-    const notificationIcon = screen.getByRole('button', { name: '' });
-    expect(notificationIcon).toBeInTheDocument();
+    const notificationIcon = screen.getByRole('button', { name: '4' });
+    expect(notificationIcon.querySelector('svg')).toBeInTheDocument();
   });
 
   test('applies appBarShift class when drawer is open', () => {
