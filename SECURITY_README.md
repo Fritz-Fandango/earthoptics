@@ -174,8 +174,10 @@ npm test -- --run ErrorBoundary validation --coverage
   default-src 'self';
   script-src 'self' 'unsafe-inline' https://api.mapbox.com;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' https: data:;
-  connect-src 'self' https://api.mapbox.com;
+  img-src 'self' https: data: blob:;
+  connect-src 'self' https://api.mapbox.com https://events.mapbox.com https://*.tiles.mapbox.com;
+  worker-src 'self' blob:;
+  child-src 'self' blob:;
   ...
 "
 />

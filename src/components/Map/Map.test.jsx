@@ -1,5 +1,6 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import Map from './Map';
+import mockGeo from '../../data/mockGeo.json';
 import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
 
 const theme = createMuiTheme();
@@ -7,7 +8,6 @@ const theme = createMuiTheme();
 const mockClasses = {
   mapPaper: 'mapPaper',
   mapboxContainer: 'mapboxContainer',
-  mapNavStyle: 'mapNavStyle',
   purpleNurple: 'purpleNurple'
 };
 
@@ -51,6 +51,18 @@ describe('Map Component', () => {
     const popups = queryAllByTestId('popup');
     // Initially no popup should be visible (state is null)
     expect(popups.length).toBeLessThanOrEqual(0);
+  });
+
+  test('clicking a marker shows its coordinates until Escape is pressed', () => {
+    const { getAllByLabelText, getByTestId, queryByTestId } = renderMap();
+    const [latitude, longitude] = mockGeo.coordinates[1];
+
+    fireEvent.click(getAllByLabelText('data point')[1]);
+    expect(getByTestId('popup')).toHaveTextContent(`lat: ${latitude}`);
+    expect(getByTestId('popup')).toHaveTextContent(`log: ${longitude}`);
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(queryByTestId('popup')).not.toBeInTheDocument();
   });
 
   test('component handles viewport state', () => {

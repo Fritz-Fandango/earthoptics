@@ -1,5 +1,6 @@
 import IconButton from "@material-ui/core/IconButton";
 import RoomTwoToneIcon from "@material-ui/icons/RoomTwoTone";
+import "mapbox-gl/dist/mapbox-gl.css";
 import { useEffect, useState } from "react";
 import ReactMapGL, { Marker, NavigationControl, Popup } from "react-map-gl";
 import uniqid from "uniqid";
@@ -21,8 +22,6 @@ const Map = (props) => {
   const [viewport, setViewport] = useState({
     latitude: 42.704868874031554,
     longitude: -92.65880554936408,
-    height: "100vh",
-    width: "67vw",
     zoom: 13,
   });
 
@@ -62,14 +61,15 @@ const Map = (props) => {
       mapboxApiAccessToken={import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN}
       {...viewport}
       {...styleSettings}
+      // Set after the viewport, which holds the last measured size in pixels
+      width="100%"
+      height="100%"
       mapStyle="mapbox://styles/mapbox/satellite-v9" // Satellite
       onViewportChange={(viewport) => {
         setViewport(viewport);
       }}
     >
-      <div className={classes.mapNavStyle}>
-        <NavigationControl />
-      </div>
+      <NavigationControl style={{ top: 20, right: 20 }} />
       {multipoint.coordinates.map((coord) => (
         <Marker
           key={markerUniqId("coord-")}
@@ -80,7 +80,7 @@ const Map = (props) => {
             aria-label="data point"
             className={classes.purpleNurple}
             size="small"
-            onClick={handleMarkerClick}
+            onClick={() => handleMarkerClick(coord)}
           >
             <RoomTwoToneIcon />
           </IconButton>

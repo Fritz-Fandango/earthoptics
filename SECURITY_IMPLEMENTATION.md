@@ -56,8 +56,9 @@ function App() {
 - `default-src 'self'` - Only allow from same origin by default
 - `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api.mapbox.com` - Allow scripts from self and Mapbox
 - `style-src 'self' 'unsafe-inline'` - Allow styles from self
-- `img-src 'self' https: data:` - Allow images from self, https, and data URLs
-- `connect-src 'self' https://api.mapbox.com` - Allow API calls to self and Mapbox
+- `img-src 'self' https: data: blob:` - Allow images from self, https, data URLs, and blobs created by Mapbox
+- `connect-src 'self' https://api.mapbox.com https://events.mapbox.com https://*.tiles.mapbox.com` - Allow API calls to self and Mapbox
+- `worker-src 'self' blob:` and `child-src 'self' blob:` - Allow the web worker Mapbox creates to draw the map
 - `frame-ancestors 'none'` - Prevent embedding in iframes
 - `form-action 'self'` - Only allow form submissions to same origin
 
