@@ -15,7 +15,7 @@ const SuccessComponent = () => <div>Success</div>;
 describe("ErrorBoundary Component", () => {
   // Suppress console.error for these tests
   beforeAll(() => {
-    jest.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterAll(() => {

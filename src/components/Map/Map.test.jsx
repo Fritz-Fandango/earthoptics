@@ -1,5 +1,6 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import Map from './Map';
+import mockGeo from '../../data/mockGeo.json';
 import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
 
 const theme = createMuiTheme();
@@ -7,13 +8,11 @@ const theme = createMuiTheme();
 const mockClasses = {
   mapPaper: 'mapPaper',
   mapboxContainer: 'mapboxContainer',
-  mapNavStyle: 'mapNavStyle',
   purpleNurple: 'purpleNurple'
 };
 
 // Mock react-map-gl to avoid token validation
-jest.mock('react-map-gl', () => ({
-  __esModule: true,
+vi.mock('react-map-gl', () => ({
   default: ({ children }) => <div data-testid="map-container">{children}</div>,
   Marker: ({ children }) => <div data-testid="marker">{children}</div>,
   Popup: ({ children }) => <div data-testid="popup">{children}</div>,
@@ -54,6 +53,18 @@ describe('Map Component', () => {
     expect(popups.length).toBeLessThanOrEqual(0);
   });
 
+  test('clicking a marker shows its coordinates until Escape is pressed', () => {
+    const { getAllByLabelText, getByTestId, queryByTestId } = renderMap();
+    const [latitude, longitude] = mockGeo.coordinates[1];
+
+    fireEvent.click(getAllByLabelText('data point')[1]);
+    expect(getByTestId('popup')).toHaveTextContent(`lat: ${latitude}`);
+    expect(getByTestId('popup')).toHaveTextContent(`log: ${longitude}`);
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(queryByTestId('popup')).not.toBeInTheDocument();
+  });
+
   test('component handles viewport state', () => {
     const { container } = renderMap();
     // Just verify component renders with state management
@@ -75,12 +86,12 @@ describe('Map Component', () => {
 
   test('component renders without crashing with environment token', () => {
     // Mock the env variable
-    const originalEnv = process.env.REACT_APP_SATELLITE_DATA_TOKEN;
-    process.env.REACT_APP_SATELLITE_DATA_TOKEN = 'test-token';
+    const originalEnv = import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN;
+    import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN = 'test-token';
 
     const { getByTestId } = renderMap();
     expect(getByTestId('map-container')).toBeInTheDocument();
 
-    process.env.REACT_APP_SATELLITE_DATA_TOKEN = originalEnv;
+    import.meta.env.REACT_APP_SATELLITE_DATA_TOKEN = originalEnv;
   });
 });

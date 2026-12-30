@@ -5,6 +5,18 @@ import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles';
 const theme = createMuiTheme();
 
 describe('Chart Component', () => {
+  // jsdom does no layout, and recharts draws nothing in a zero-sized container
+  beforeEach(() => {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 600,
+      height: 240,
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   const renderChart = () => {
     return render(
       <ThemeProvider theme={theme}>

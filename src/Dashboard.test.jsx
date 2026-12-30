@@ -2,53 +2,53 @@ import { render, screen } from '@testing-library/react';
 import Dashboard from './Dashboard';
 
 // Mock react-map-gl to avoid token validation
-jest.mock('./components/Map/Map', () => {
-  return function DummyMap() {
+vi.mock('./components/Map/Map', () => ({
+  default: function DummyMap() {
     return <div data-testid="map-component" />;
-  };
-});
+  },
+}));
 
 // Mock Chart component
-jest.mock('./components/Chart/Chart', () => {
-  return function DummyChart() {
+vi.mock('./components/Chart/Chart', () => ({
+  default: function DummyChart() {
     return <div data-testid="chart-component" />;
-  };
-});
+  },
+}));
 
 // Mock DataKPI component
-jest.mock('./components/DataKPI/DataKPI', () => {
-  return function DummyDataKPI() {
+vi.mock('./components/DataKPI/DataKPI', () => ({
+  default: function DummyDataKPI() {
     return <div data-testid="datakpi-component" />;
-  };
-});
+  },
+}));
 
 // Mock DataTable component
-jest.mock('./components/DataTable/DataTable', () => {
-  return function DummyDataTable() {
+vi.mock('./components/DataTable/DataTable', () => ({
+  default: function DummyDataTable() {
     return <div data-testid="datatable-component" />;
-  };
-});
+  },
+}));
 
 // Mock Header component
-jest.mock('./components/Header/Header', () => {
-  return function DummyHeader() {
+vi.mock('./components/Header/Header', () => ({
+  default: function DummyHeader() {
     return <div data-testid="header-component" />;
-  };
-});
+  },
+}));
 
 // Mock LeftNav component
-jest.mock('./components/LeftNav/LeftNav', () => {
-  return function DummyLeftNav() {
+vi.mock('./components/LeftNav/LeftNav', () => ({
+  default: function DummyLeftNav() {
     return <div data-testid="leftnav-component" />;
-  };
-});
+  },
+}));
 
 // Mock FooterDashboard component
-jest.mock('./components/FooterDashboard/FooterDashboard', () => {
-  return function DummyFooter() {
+vi.mock('./components/FooterDashboard/FooterDashboard', () => ({
+  default: function DummyFooter() {
     return <div data-testid="footer-component" />;
-  };
-});
+  },
+}));
 
 describe('Dashboard Component', () => {
   test('renders without crashing', () => {

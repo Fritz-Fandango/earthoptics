@@ -6,19 +6,19 @@
 
 ### Test Files Created ✅
 
-1. ✅ `src/App.test.js` - App component tests (4 tests)
-2. ✅ `src/Dashboard.test.js` - Dashboard component tests (10 tests)
-3. ✅ `src/components/Title/Title.test.js` - Title component (6 tests)
-4. ✅ `src/components/Header/Header.test.js` - Header component (7 tests)
-5. ✅ `src/components/Chart/Chart.test.js` - Chart component (5 tests)
-6. ✅ `src/components/DataKPI/DataKPI.test.js` - Data KPI component (7 tests)
-7. ✅ `src/components/DataTable/DataTable.test.js` - Data Table component (9 tests)
-8. ✅ `src/components/Map/Map.test.js` - Map component (7 tests)
-9. ✅ `src/components/LeftNav/LeftNav.test.js` - Left Navigation (7 tests)
-10. ✅ `src/components/FooterDashboard/FooterDashboard.test.js` - Footer (3 tests)
-11. ✅ `src/components/Copyright/Copyright.test.js` - Copyright (6 tests)
-12. ✅ `src/components/NavigationList/NavigationList.test.js` - Nav List (7 tests)
-13. ✅ `src/components/ReportsList/ReportsList.test.js` - Reports List (9 tests)
+1. ✅ `src/App.test.jsx` - App component tests (4 tests)
+2. ✅ `src/Dashboard.test.jsx` - Dashboard component tests (10 tests)
+3. ✅ `src/components/Title/Title.test.jsx` - Title component (6 tests)
+4. ✅ `src/components/Header/Header.test.jsx` - Header component (7 tests)
+5. ✅ `src/components/Chart/Chart.test.jsx` - Chart component (5 tests)
+6. ✅ `src/components/DataKPI/DataKPI.test.jsx` - Data KPI component (7 tests)
+7. ✅ `src/components/DataTable/DataTable.test.jsx` - Data Table component (9 tests)
+8. ✅ `src/components/Map/Map.test.jsx` - Map component (7 tests)
+9. ✅ `src/components/LeftNav/LeftNav.test.jsx` - Left Navigation (7 tests)
+10. ✅ `src/components/FooterDashboard/FooterDashboard.test.jsx` - Footer (3 tests)
+11. ✅ `src/components/Copyright/Copyright.test.jsx` - Copyright (6 tests)
+12. ✅ `src/components/NavigationList/NavigationList.test.jsx` - Nav List (7 tests)
+13. ✅ `src/components/ReportsList/ReportsList.test.jsx` - Reports List (9 tests)
 
 ### Documentation Files Created ✅
 
@@ -32,7 +32,7 @@
 
 ### Run All Tests
 ```bash
-npm test -- --watchAll=false
+npm test -- --run
 ```
 
 ### Run Tests in Watch Mode
@@ -42,12 +42,12 @@ npm test
 
 ### Run Specific Component Tests
 ```bash
-npm test -- --testPathPattern="Title.test" --watchAll=false
+npm test -- --run Title.test
 ```
 
 ### Run with Coverage Report
 ```bash
-npm test -- --coverage --watchAll=false
+npm test -- --run --coverage
 ```
 
 ---
@@ -56,19 +56,19 @@ npm test -- --coverage --watchAll=false
 
 | Component | Test File | # Tests | Coverage |
 |-----------|-----------|---------|----------|
-| App | App.test.js | 4 | Layout, Theme, Navigation |
-| Dashboard | Dashboard.test.js | 10 | All sub-components |
-| Title | Title.test.js | 6 | Rendering, Typography, Props |
-| Header | Header.test.js | 7 | Navigation, Notifications, State |
-| Chart | Chart.test.js | 5 | Chart rendering, Data display |
-| DataKPI | DataKPI.test.js | 7 | Amount, Date, Links |
-| DataTable | DataTable.test.js | 9 | Table structure, Data formatting |
-| Map | Map.test.js | 7 | Markers, Navigation, State |
-| LeftNav | LeftNav.test.js | 7 | Drawer, Buttons, State |
-| FooterDashboard | FooterDashboard.test.js | 3 | Structure, Sub-components |
-| Copyright | Copyright.test.js | 6 | Links, Text, Year |
-| NavigationList | NavigationList.test.js | 7 | List items, Icons, Styling |
-| ReportsList | ReportsList.test.js | 9 | Reports, Buttons, Structure |
+| App | App.test.jsx | 4 | Layout, Theme, Navigation |
+| Dashboard | Dashboard.test.jsx | 10 | All sub-components |
+| Title | Title.test.jsx | 6 | Rendering, Typography, Props |
+| Header | Header.test.jsx | 7 | Navigation, Notifications, State |
+| Chart | Chart.test.jsx | 5 | Chart rendering, Data display |
+| DataKPI | DataKPI.test.jsx | 7 | Amount, Date, Links |
+| DataTable | DataTable.test.jsx | 9 | Table structure, Data formatting |
+| Map | Map.test.jsx | 7 | Markers, Navigation, State |
+| LeftNav | LeftNav.test.jsx | 7 | Drawer, Buttons, State |
+| FooterDashboard | FooterDashboard.test.jsx | 3 | Structure, Sub-components |
+| Copyright | Copyright.test.jsx | 6 | Links, Text, Year |
+| NavigationList | NavigationList.test.jsx | 7 | List items, Icons, Styling |
+| ReportsList | ReportsList.test.jsx | 9 | Reports, Buttons, Structure |
 | **TOTAL** | **13 files** | **~80+** | **Full App Coverage** |
 
 ---
@@ -99,7 +99,7 @@ npm test -- --coverage --watchAll=false
 
 ## 🛠️ Testing Stack
 
-- **Jest** - Test runner (included with react-scripts)
+- **Vitest** - Test runner (run with `npm test`)
 - **React Testing Library** - Component testing
 - **@testing-library/jest-dom** - Custom matchers
 - **Material-UI** - Component library (tested with real components)
@@ -190,20 +190,20 @@ expect(container.querySelector('table')).toBeInTheDocument()
 ```bash
 rm -rf node_modules package-lock.json
 npm install
-npm test -- --watchAll=false
+npm test -- --run
 ```
 
 ### Babel errors?
 ```bash
 npm install
-npm test -- --clearCache
-npm test -- --watchAll=false
+npx vitest --clearCache
+npm test -- --run
 ```
 
-### react-scripts not found?
+### vitest not found?
 ```bash
-npm install react-scripts
-npm test -- --watchAll=false
+npm install
+npm test -- --run
 ```
 
 ---
@@ -226,22 +226,22 @@ npm test
 
 ### CI/CD Pipeline (single run)
 ```bash
-npm test -- --watchAll=false --coverage
+npm test -- --run --coverage
 ```
 
 ### Single Test File
 ```bash
-npm test -- --testPathPattern="App.test" --watchAll=false
+npm test -- --run App.test
 ```
 
 ### Specific Test Case
 ```bash
-npm test -- --testNamePattern="renders without crashing" --watchAll=false
+npm test -- --run -t "renders without crashing"
 ```
 
 ### With Verbose Output
 ```bash
-npm test -- --verbose --watchAll=false
+npm test -- --run --reporter=verbose
 ```
 
 ---
@@ -308,7 +308,7 @@ describe('Component Name', () => {
 
 **Last Updated**: November 18, 2025
 
-**Test Framework**: Jest + React Testing Library
+**Test Framework**: Vitest + React Testing Library
 
 **Total Tests**: 80+
 

@@ -166,7 +166,13 @@ describe("Validation Utilities", () => {
     });
 
     test("returns false for invalid urls", () => {
-      expect(validateRedirectUrl("not a valid url")).toBe(false);
+      expect(validateRedirectUrl("http://")).toBe(false);
+      expect(validateRedirectUrl("https://exa mple.com")).toBe(false);
+    });
+
+    test("treats text without a protocol as a same-site path", () => {
+      expect(validateRedirectUrl("/dashboard")).toBe(true);
+      expect(validateRedirectUrl("not a valid url")).toBe(true);
     });
   });
 

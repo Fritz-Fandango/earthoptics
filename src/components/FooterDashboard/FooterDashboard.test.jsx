@@ -15,14 +15,15 @@ describe('FooterDashboard Component', () => {
 
   test('renders footer without crashing', () => {
     renderFooter();
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+    expect(screen.getByText(/Copyright ©/)).toBeInTheDocument();
   });
 
   test('renders Copyright component', () => {
     renderFooter();
-    // Copyright component likely renders some text or link
-    const copyrightElement = screen.getByRole('contentinfo');
-    expect(copyrightElement).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'EarthOptics' })).toHaveAttribute(
+      'href',
+      'https://earthoptics.com/'
+    );
   });
 
   test('renders Box with padding', () => {

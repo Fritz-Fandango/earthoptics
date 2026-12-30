@@ -20,7 +20,7 @@
 
 ```
 ✅ src/components/ErrorBoundary/ErrorBoundary.jsx
-✅ src/components/ErrorBoundary/ErrorBoundary.test.js
+✅ src/components/ErrorBoundary/ErrorBoundary.test.jsx
 ✅ src/config/environment.js
 ✅ src/utils/validation.js
 ✅ src/utils/validation.test.js
@@ -31,9 +31,9 @@
 ### Modified Files (4)
 
 ```
-✅ src/App.js (added ErrorBoundary)
-✅ src/index.js (added env validation)
-✅ public/index.html (added CSP headers)
+✅ src/App.jsx (added ErrorBoundary)
+✅ src/index.jsx (added env validation)
+✅ index.html (added CSP headers)
 ✅ src/components/Map/Map.jsx (secure IDs + validation)
 ```
 
@@ -83,17 +83,17 @@ const config = getConfig();
 ### Run All Security Tests
 
 ```bash
-npm test -- --testPathPattern="ErrorBoundary|validation" --watchAll=false
+npm test -- --run ErrorBoundary validation
 ```
 
 ### Run Specific Tests
 
 ```bash
 # Error boundary tests
-npm test -- --testPathPattern="ErrorBoundary" --watchAll=false
+npm test -- --run ErrorBoundary
 
 # Validation tests
-npm test -- --testPathPattern="validation" --watchAll=false
+npm test -- --run validation
 ```
 
 ---
@@ -142,7 +142,7 @@ export REACT_APP_SATELLITE_DATA_TOKEN=your_token
 export NODE_ENV=production
 
 # Run security tests
-npm test -- --testPathPattern="ErrorBoundary|validation" --watchAll=false
+npm test -- --run ErrorBoundary validation
 
 # Build
 npm run build
@@ -180,7 +180,7 @@ curl -I https://your-site.com | grep -i "content-security"
 
 ### Q: How do I test the ErrorBoundary?
 
-**A:** Run: `npm test -- --testPathPattern="ErrorBoundary" --watchAll=false`
+**A:** Run: `npm test -- --run ErrorBoundary`
 
 ### Q: How do I see validation in action?
 

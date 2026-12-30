@@ -120,12 +120,6 @@ const useStyles = makeStyles((theme) => ({
       backgroundColor: purple[700],
     },
   },
-  mapNavStyle: {
-    position: 'absolute',
-    top: 220,
-    right: 0,
-    padding: '20px'
-  }
 }));
 
 const Dashboard = () => {

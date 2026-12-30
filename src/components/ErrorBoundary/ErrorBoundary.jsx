@@ -37,6 +37,67 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
+// Separate component because hooks such as useStyles cannot run in a class
+const ErrorFallback = ({ error, errorInfo, onReset }) => {
+  const classes = useStyles();
+
+  return (
+    <Container maxWidth="md" className={classes.container}>
+      <Box className={classes.box}>
+        <Typography variant="h4" className={classes.title}>
+          Something Went Wrong
+        </Typography>
+        <Typography variant="body1" className={classes.message}>
+          We're sorry for the inconvenience. An error occurred while loading
+          the application.
+        </Typography>
+        <Typography variant="body2" className={classes.message}>
+          Please try refreshing the page or contact support if the problem
+          persists.
+        </Typography>
+
+        {/* Only show error details in development */}
+        {process.env.NODE_ENV === "development" && error && (
+          <Box className={classes.details}>
+            <Typography variant="subtitle2" style={{ marginBottom: "8px" }}>
+              Error Details (Development Only):
+            </Typography>
+            <Typography variant="caption" component="div">
+              {error.toString()}
+            </Typography>
+            {errorInfo && (
+              <Typography
+                variant="caption"
+                component="div"
+                style={{ marginTop: "8px" }}
+              >
+                {errorInfo.componentStack}
+              </Typography>
+            )}
+          </Box>
+        )}
+
+        <Box style={{ marginTop: "24px" }}>
+          <button
+            onClick={onReset}
+            style={{
+              padding: "8px 24px",
+              fontSize: "16px",
+              backgroundColor: "#4caf50",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer",
+            }}
+          >
+            Try Again
+          </button>
+        </Box>
+      </Box>
+    </Container>
+  );
+};
+
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -83,63 +144,13 @@ class ErrorBoundary extends React.Component {
   };
 
   render() {
-    const classes = useStyles();
-
     if (this.state.hasError) {
       return (
-        <Container maxWidth="md" className={classes.container}>
-          <Box className={classes.box}>
-            <Typography variant="h4" className={classes.title}>
-              Something Went Wrong
-            </Typography>
-            <Typography variant="body1" className={classes.message}>
-              We're sorry for the inconvenience. An error occurred while loading
-              the application.
-            </Typography>
-            <Typography variant="body2" className={classes.message}>
-              Please try refreshing the page or contact support if the problem
-              persists.
-            </Typography>
-
-            {/* Only show error details in development */}
-            {process.env.NODE_ENV === "development" && this.state.error && (
-              <Box className={classes.details}>
-                <Typography variant="subtitle2" style={{ marginBottom: "8px" }}>
-                  Error Details (Development Only):
-                </Typography>
-                <Typography variant="caption" component="div">
-                  {this.state.error.toString()}
-                </Typography>
-                {this.state.errorInfo && (
-                  <Typography
-                    variant="caption"
-                    component="div"
-                    style={{ marginTop: "8px" }}
-                  >
-                    {this.state.errorInfo.componentStack}
-                  </Typography>
-                )}
-              </Box>
-            )}
-
-            <Box style={{ marginTop: "24px" }}>
-              <button
-                onClick={this.handleReset}
-                style={{
-                  padding: "8px 24px",
-                  fontSize: "16px",
-                  backgroundColor: "#4caf50",
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer",
-                }}
-              >
-                Try Again
-              </button>
-            </Box>
-          </Box>
-        </Container>
+        <ErrorFallback
+          error={this.state.error}
+          errorInfo={this.state.errorInfo}
+          onReset={this.handleReset}
+        />
       );
     }
 

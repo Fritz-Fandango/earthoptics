@@ -186,7 +186,7 @@ export const validateEnvironmentVariables = (requiredEnvVars = []) => {
   const available = [];
 
   requiredEnvVars.forEach((envVar) => {
-    if (process.env[envVar]) {
+    if (import.meta.env[envVar]) {
       available.push(envVar);
     } else {
       missing.push(envVar);

@@ -38,9 +38,8 @@ describe('ReportsList Component', () => {
   });
 
   test('renders list items as buttons', () => {
-    const { container } = renderReportsList();
-    const buttons = container.querySelectorAll('button[role="menuitem"]');
-    expect(buttons.length).toBe(3);
+    renderReportsList();
+    expect(screen.getAllByRole('button')).toHaveLength(3);
   });
 
   test('renders icons for each report item', () => {
@@ -56,14 +55,14 @@ describe('ReportsList Component', () => {
   });
 
   test('renders Material-UI List component', () => {
-    const { container } = renderReportsList();
-    const list = container.querySelector('[role="list"]');
-    expect(list).toBeInTheDocument();
+    renderReportsList();
+    expect(screen.getByRole('list')).toBeInTheDocument();
   });
 
   test('report items are clickable', () => {
     renderReportsList();
-    const currentMonthItem = screen.getByText('Current month').closest('li');
-    expect(currentMonthItem).toBeInTheDocument();
+    const currentMonthItem = screen.getByRole('button', { name: 'Current month' });
+    expect(currentMonthItem).toBeEnabled();
+    expect(currentMonthItem).toHaveAttribute('tabindex', '0');
   });
 });
